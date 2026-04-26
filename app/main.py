@@ -1,7 +1,10 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from sqlalchemy import text
-from app.db.session import engine
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.db.session import engine, get_db
+from app.models.schemas import QueryRequest
+from app.services.retrieval import retrieve_relevant_chunks
 from app.routers import ingest
 
 
@@ -26,3 +29,16 @@ app.include_router(ingest.router)
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+@app.post("/test-retrieval")
+async def test_retrieval(
+    request: QueryRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    chunks = await retrieve_relevant_chunks(
+        question=request.question,
+        top_k=request.top_k,
+        db=db
+    )
+    return {"chunks_found": len(chunks), "results": chunks}
