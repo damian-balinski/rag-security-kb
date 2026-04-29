@@ -1,8 +1,10 @@
+
 # RAG Security Knowledge Base
 
-A RAG (Retrieval-Augmented Generation) system that ingests public cybersecurity documents 
-(CVE feeds, CISA advisories, security blogs), stores them as vector embeddings in PostgreSQL with pgvector,
-and answers natural language questions with source-cited responses streamed token by token via Server-Sent Events.
+Built as a learning project to explore RAG architecture and vector search.  
+The system ingests public cybersecurity documents (CVE feeds, CISA advisories, security blogs),
+stores them as vector embeddings in PostgreSQL with pgvector, and answers natural language questions
+with source-cited responses streamed token by token via Server-Sent Events.
 Built with FastAPI, LangChain, and Docker Compose.
 
 
@@ -109,7 +111,7 @@ rag-security-kb/
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
+git clone https://github.com/damian-balinski/rag-security-kb.git
 cd rag-security-kb
 
 # 2. Set up environment variables
